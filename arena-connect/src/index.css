@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Arena Connect Design System
+ * 
+ * Theme inspired by Apple's design philosophy:
+ * - Clean, minimal aesthetics
+ * - Smooth animations and transitions
+ * - UT Austin burnt orange as primary color
+ * - High contrast for readability
+ * - Proper spacing and typography
+ */
+
+@layer base {
+  :root {
+    /* Base Colors - Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    /* Card & Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    /* Popover Colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* UT Austin Burnt Orange - Primary Brand Color */
+    --primary: 19 100% 37.5%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 19 100% 45%;
+    --primary-hover: 19 100% 42%;
+
+    /* Secondary Colors */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    /* Muted Colors for subtle text */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Accent Colors (matches primary) */
+    --accent: 19 100% 37.5%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive/Error Colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input Colors */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 19 100% 37.5%;
+
+    /* Border Radius - Apple-style rounded corners */
+    --radius: 0.75rem;
+
+    /* Machine Status Colors - Semantic */
+    --status-available: 142 76% 36%;    /* Green for available */
+    --status-occupied: 0 84% 50%;       /* Red for occupied */
+    
+    /* Animation Timing - Apple-style ease */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark Mode Theme */
+  .dark {
+    /* Base Colors - Dark Mode */
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+
+    /* Card & Surface Colors */
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    /* Popover Colors */
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    /* UT Austin Burnt Orange - Brightened for dark mode */
+    --primary: 19 100% 45%;
+    --primary-foreground: 0 0% 10%;
+    --primary-light: 19 100% 50%;
+    --primary-hover: 19 100% 48%;
+
+    /* Secondary Colors */
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    /* Muted Colors */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent Colors */
+    --accent: 19 100% 45%;
+    --accent-foreground: 0 0% 10%;
+
+    /* Destructive/Error Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input Colors */
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 19 100% 45%;
+
+    /* Machine Status Colors - Brightened for dark mode */
+    --status-available: 142 76% 45%;
+    --status-occupied: 0 84% 60%;
+  }
+}
+
+@layer base {
+  /* Global Reset */
+  * {
+    @apply border-border;
+  }
+
+  /* Base Body Styles */
+  body {
+    @apply bg-background text-foreground;
+    /* Apple-style font smoothing */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth Scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus Visible Styles for Accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  /* Apple-inspired animations */
+  .animate-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer utilities {
+  /* Glass morphism effect for modern UI */
+  .glass {
+    @apply bg-background/80 backdrop-blur-lg;
+  }
+
+  /* Smooth transition utility */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "name": "ALE Calendar Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        -48
+      ],
+      "id": "cd6069da-aeef-49f5-9916-33ee043ce9a5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d5e51b87-9f58-42e2-b955-75b0580a4c30",
+              "leftValue": "={{ $json.property_g_cal_event_id }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        -48
+      ],
+      "id": "bf73b6c9-b2bd-46a8-87fa-029ae40f711b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "calendar": {
+
+        },
+        "start": "={{ $('Get a database page').item.json.property_event_date_time.start }}",
+        "end": "={{ $('Get a database page').item.json.property_event_date_time.end }}",
+        "additionalFields": {
+          "description": "={{ $('Get a database page').item.json.property_how_many_desktops_do_you_want_reserved }} PC(s)\n{{ $('Get a database page').item.json.property_how_many_t_vs_do_you_want_reserved }} TV(s)",
+          "summary": "=[ARENA] - {{ $('Get a database page').item.json.property_event_name }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        -144
+      ],
+      "id": "8325285f-d310-46b8-b791-820113661fca",
+      "name": "Create an event",
+      "credentials": {
+
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+
+        },
+        "eventId": "={{ $json.property_g_cal_event_id }}",
+        "updateFields": {
+          "description": "={{ $('Get a database page').item.json.property_how_many_desktops_do_you_want_reserved }} PC(s) {{ $('Get a database page').item.json.property_how_many_t_vs_do_you_want_reserved }} TV(s)",
+          "end": "={{ $('Get a database page').item.json.property_event_date_time.end }}",
+          "start": "={{ $('Get a database page').item.json.property_event_date_time.start }}",
+          "summary": "=[ARENA] - {{ $('Get a database page').item.json.property_event_name }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        48
+      ],
+      "id": "d8e32bf3-cc6f-43f2-9438-93608744a63c",
+      "name": "Update an event",
+      "credentials": {
+
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+
+        },
+        "returnAll": true,
+        "filterType": "manual",
+        "filters": {
+          "conditions": [
+            {
+              "key": "GCal Synced|checkbox",
+              "condition": "equals"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        -48
+      ],
+      "id": "908cb437-1fcb-48c2-9579-24f58445f7d0",
+      "name": "Get a database page",
+      "credentials": {
+        
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Get a database page').item.json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "GCal Synced|checkbox",
+              "checkboxValue": true
+            },
+            {
+              "key": "GCal Event ID|rich_text",
+              "textContent": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        -144
+      ],
+      "id": "19121780-3cea-432d-a809-46f9adce6e2e",
+      "name": "Update With New Event",
+      "credentials": {
+
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "value": "={{ $('Get a database page').item.json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "GCal Synced|checkbox",
+              "checkboxValue": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        48
+      ],
+      "id": "eb4ebe96-4489-421d-9b54-63b54c1326fd",
+      "name": "Update Existing Event",
+      "credentials": {
+
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Update With New Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update an event": {
+      "main": [
+        [
+          {
+            "node": "Update Existing Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a database page": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update With New Event": {
+      "main": [
+        []
+      ]
+    },
+    "Update Existing Event": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a0f16d67-4c6e-4616-901b-a1d878b3f5aa",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7b1cc90188e30ab8780558c3a817e6ff76aaf70392009b7df9209bf484b8b113"
+  },
+  "id": "GwBuRatHhm0wTTpY",
+  "tags": []
+}
